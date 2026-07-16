@@ -25,6 +25,7 @@ import { weeklyBriefing } from "./weekly_briefing/agent.js";
 
 // v2 department-head skills (new).
 import { financialSummary } from "./financial_summary/agent.js";
+import { marketResearch } from "./market_research/agent.js";
 import { pricingMemo } from "./pricing_memo/agent.js";
 import { taxPrep } from "./tax_prep/agent.js";
 import { jobPost } from "./job_post/agent.js";
@@ -92,7 +93,7 @@ export const marketing = defineDepartment({
     "Owner asks for a campaign, social post, blog, or content piece",
     "Owner asks for SEO recommendations or review requests",
   ],
-  strong_signals: ["campaign", "post", "blog"],
+  strong_signals: ["campaign", "post", "blog", "research"],
   skills: [
     { agent: campaign, extraKeywords: ["email blast", "promo", "special", "announce"] },
     { agent: socialPost, extraKeywords: ["facebook", "instagram", "social"] },
@@ -100,6 +101,7 @@ export const marketing = defineDepartment({
     { agent: reviewRequest, extraKeywords: ["review", "google review", "testimonial"] },
     { agent: seoRecommendations, extraKeywords: ["seo", "search", "rank", "website"] },
     { agent: aiVisibilityStub, extraKeywords: ["ai visibility", "geo score", "chatgpt see"] },
+    { agent: marketResearch, extraKeywords: ["what do others charge", "what are competitors", "market check"] },
   ],
   defaultSkillId: "campaign",
   examples: [
